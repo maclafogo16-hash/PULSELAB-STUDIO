@@ -1,0 +1,725 @@
+/* ==========================================================================
+   Pulse Lab Studio — Design Tokens
+   ========================================================================== */
+:root {
+  --bg: #111111;
+  --bg-secondary: #1F1F1F;
+  --bg-elevated: #262626;
+  --accent: #D7FF1F;
+  --accent-dim: #a8cc18;
+  --white: #FFFFFF;
+  --text-muted: rgba(255, 255, 255, 0.68);
+  --text-faint: rgba(255, 255, 255, 0.45);
+  --border: rgba(255, 255, 255, 0.08);
+
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --container-w: 1180px;
+  --section-pad: 120px;
+
+  --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --glow-accent: 0 0 0 1px rgba(215, 255, 31, 0.4), 0 0 28px rgba(215, 255, 31, 0.45);
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+ul { list-style: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+h2 { font-weight: 700; }
+h3 { font-weight: 700; }
+
+p { color: var(--text-muted); }
+
+.container {
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section { padding: var(--section-pad) 0; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.eyebrow--center { text-align: center; }
+
+.section__title {
+  font-size: clamp(30px, 4vw, 42px);
+  margin-bottom: 20px;
+}
+
+.benefits .section__title,
+.testimonials .section__title {
+  text-align: center;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  padding: 16px 30px;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #0d0d0d;
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background: var(--accent);
+  box-shadow: var(--glow-accent);
+  transform: translateY(-2px);
+}
+
+.btn--nav {
+  padding: 11px 22px;
+  font-size: 14px;
+}
+
+.btn--full { width: 100%; }
+
+.btn i { font-size: 0.9em; }
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(17, 17, 17, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.nav.is-scrolled {
+  background: rgba(17, 17, 17, 0.92);
+  border-bottom-color: var(--border);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.nav__logo span { color: var(--accent); }
+
+.nav__logo-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(215, 255, 31, 0.8);
+  flex-shrink: 0;
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.6; }
+}
+
+/* ==========================================================================
+   Pulse line signature element
+   ========================================================================== */
+.pulse-line {
+  width: 100%;
+  height: 40px;
+  overflow: visible;
+}
+
+.pulse-line path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  filter: drop-shadow(0 0 6px rgba(215, 255, 31, 0.6));
+}
+
+.pulse-line.is-visible path {
+  animation: draw-pulse 1.6s ease forwards;
+}
+
+@keyframes draw-pulse {
+  to { stroke-dashoffset: 0; }
+}
+
+.pulse-line--hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.pulse-line--hero path { stroke-dasharray: 700; stroke-dashoffset: 700; }
+.pulse-line--hero.is-visible path { animation: draw-pulse 1.8s ease 0.3s forwards; }
+
+.pulse-line--divider { margin: 0 auto; max-width: var(--container-w); }
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 140px;
+  padding-bottom: 100px;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(17,17,17,0.55) 0%, rgba(17,17,17,0.75) 55%, #111111 100%),
+    linear-gradient(90deg, rgba(17,17,17,0.9) 0%, rgba(17,17,17,0.35) 55%, rgba(17,17,17,0.75) 100%);
+}
+
+.hero__content {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+}
+
+.eyebrow {
+  display: inline-block;
+}
+
+.hero__copy h1 {
+  font-size: clamp(38px, 5.2vw, 64px);
+  margin-bottom: 22px;
+}
+
+.hero__subheading {
+  font-size: 17px;
+  max-width: 480px;
+  margin-bottom: 32px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Lead form card
+   ========================================================================== */
+.lead-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.lead-card h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.lead-card__sub {
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.field { margin-bottom: 18px; }
+
+.field label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.field input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input::placeholder { color: var(--text-faint); }
+
+.field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(215, 255, 31, 0.15);
+}
+
+.field input.is-invalid { border-color: #ff5c5c; }
+
+.field__error {
+  display: block;
+  min-height: 16px;
+  font-size: 12px;
+  color: #ff8080;
+  margin-top: 6px;
+}
+
+.lead-form__note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-top: 16px;
+}
+
+.lead-form__note i { color: var(--accent); margin-right: 4px; }
+
+.lead-success {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.lead-success i {
+  font-size: 44px;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.lead-success h3 { font-size: 22px; margin-bottom: 10px; }
+
+/* ==========================================================================
+   Reveal-on-scroll
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Benefits
+   ========================================================================== */
+.benefits { background: var(--bg); }
+
+.benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 60px;
+}
+
+.benefit-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(215, 255, 31, 0.35);
+  box-shadow: var(--shadow-soft);
+}
+
+.benefit-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(215, 255, 31, 0.1);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 22px;
+}
+
+.benefit-card h3 { font-size: 20px; margin-bottom: 10px; }
+.benefit-card p { font-size: 15px; }
+
+/* ==========================================================================
+   What's inside
+   ========================================================================== */
+.whats-inside { background: var(--bg-secondary); }
+
+.whats-inside__grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.whats-inside__lead {
+  font-size: 17px;
+  margin-bottom: 28px;
+}
+
+.checklist { margin-bottom: 36px; }
+
+.checklist li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.checklist li:last-child { border-bottom: none; }
+
+.checklist i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0d0d0d;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.whats-inside__visual img {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+.about__grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about__visual img {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+.about__copy p { font-size: 17px; margin-bottom: 18px; }
+.about__copy p:last-child { margin-bottom: 0; }
+
+/* ==========================================================================
+   Testimonials
+   ========================================================================== */
+.testimonials { background: var(--bg-secondary); }
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 60px;
+}
+
+.testimonial-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.stars {
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.testimonial-card p {
+  font-size: 15px;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+.testimonial-card__author { display: flex; flex-direction: column; }
+.testimonial-card__name { font-family: var(--font-heading); font-weight: 700; font-size: 14px; }
+.testimonial-card__meta { font-size: 13px; color: var(--text-faint); }
+
+/* ==========================================================================
+   Final CTA
+   ========================================================================== */
+.final-cta {
+  text-align: center;
+  padding-top: 60px;
+}
+
+.final-cta__inner {
+  max-width: 620px;
+  margin-top: 40px;
+}
+
+.final-cta h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  margin-bottom: 18px;
+}
+
+.final-cta p {
+  font-size: 17px;
+  margin-bottom: 34px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  background: var(--bg-secondary);
+  padding: 50px 0 24px;
+  border-top: 1px solid var(--border);
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--white);
+}
+
+.footer__location {
+  font-size: 13px;
+  color: var(--text-faint);
+  margin-top: 4px;
+}
+
+.footer__social {
+  display: flex;
+  gap: 14px;
+}
+
+.footer__social a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.footer__social a:hover {
+  background: var(--accent);
+  color: #0d0d0d;
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.footer__copy {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-faint);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Responsive — Tablet
+   ========================================================================== */
+@media (max-width: 1024px) {
+  :root { --section-pad: 90px; }
+
+  .hero__content {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero { padding-top: 120px; text-align: left; }
+
+  .hero__subheading { max-width: none; }
+
+  .lead-card { max-width: 520px; }
+
+  .whats-inside__grid,
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about__visual { order: -1; }
+
+  .benefits__grid,
+  .testimonials__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Responsive — Mobile
+   ========================================================================== */
+@media (max-width: 640px) {
+  :root { --section-pad: 64px; }
+
+  .container { padding: 0 20px; }
+
+  .nav__logo { font-size: 15px; }
+  .btn--nav { padding: 9px 16px; font-size: 13px; }
+
+  .hero { padding-top: 110px; padding-bottom: 70px; min-height: auto; }
+
+  .hero__copy h1 { font-size: 36px; }
+
+  .lead-card { padding: 28px 22px; max-width: 100%; }
+
+  .benefits__grid,
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section__title { font-size: 28px; }
+
+  .footer__inner { flex-direction: column; text-align: center; }
+  .footer__brand { flex-direction: column; }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .reveal,
+  .pulse-line path,
+  .nav__logo-mark,
+  .btn,
+  .benefit-card,
+  .testimonial-card,
+  .footer__social a {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal { opacity: 1; transform: none; }
+  .pulse-line path { stroke-dashoffset: 0; }
+}
